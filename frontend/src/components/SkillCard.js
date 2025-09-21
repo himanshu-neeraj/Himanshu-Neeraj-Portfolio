@@ -34,7 +34,7 @@ const SkillCard = ({ skill, delay = 0 }) => {
         </div>
 
         {/* Category Title */}
-        <h3 className="text-lg font-semibold text-white mb-4 group-hover:text-cyan-300 transition-colors duration-300">
+        <h3 className="text-lg font-black text-white mb-4 group-hover:text-cyan-300 transition-colors duration-300 font-mono uppercase tracking-wide">
           {skill.category}
         </h3>
 
