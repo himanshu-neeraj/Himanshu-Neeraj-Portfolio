@@ -131,7 +131,8 @@ const Portfolio = () => {
     return () => observer.disconnect();
   }, []);
 
-  if (loading) {
+  // Show loading screen while data is being fetched
+  if (loading || dataLoading || !personalInfo) {
     return (
       <div className="fixed inset-0 bg-gradient-to-br from-black via-slate-950 to-purple-900 flex items-center justify-center overflow-hidden">
         {/* Starry Background for Loading */}
