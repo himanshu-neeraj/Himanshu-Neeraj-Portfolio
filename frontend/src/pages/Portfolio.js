@@ -453,6 +453,12 @@ const Portfolio = () => {
                   ✨ MESSAGE SENT SUCCESSFULLY!
                 </p>
               )}
+              
+              {formStatus === 'error' && (
+                <p className="text-red-400 mt-4 font-mono uppercase tracking-wide">
+                  ❌ ERROR SENDING MESSAGE. PLEASE TRY AGAIN.
+                </p>
+              )}
             </div>
           </form>
         </div>
