@@ -167,7 +167,7 @@ const Portfolio = () => {
               <div className="grid grid-cols-2 gap-4 mt-8">
                 {coreCompetencies.slice(0, 4).map((competency, index) => (
                   <div key={index} className="p-4 rounded-lg backdrop-blur-sm bg-gradient-to-br from-cyan-400/10 to-purple-400/10 border border-cyan-400/20">
-                    <p className="text-sm text-cyan-200 text-justify">{competency}</p>
+                    <p className="text-sm text-cyan-200 text-center">{competency}</p>
                   </div>
                 ))}
               </div>
