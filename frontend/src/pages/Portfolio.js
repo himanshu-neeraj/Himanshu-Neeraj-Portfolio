@@ -4,7 +4,10 @@ import HeroSection from "../components/HeroSection";
 import ProjectCard from "../components/ProjectCard";
 import SkillCard from "../components/SkillCard";
 import ExperienceCard from "../components/ExperienceCard";
-import { personalInfo, skills, experience, education, projects, certifications, coreCompetencies } from "../mock";
+import axios from "axios";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const Portfolio = () => {
   const [loading, setLoading] = useState(true);
