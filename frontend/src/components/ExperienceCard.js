@@ -71,7 +71,7 @@ const ExperienceCard = ({ experience }) => {
 
         {/* Technologies */}
         <div className="mt-6 pt-6 border-t border-white/10">
-          <h5 className="text-sm font-medium text-slate-400 mb-3">Technologies Used</h5>
+          <h5 className="text-sm font-black text-slate-400 mb-3 font-mono uppercase tracking-wide">TECHNOLOGIES USED</h5>
           <div className="flex flex-wrap gap-2">
             {experience.technologies.map((tech, index) => (
               <span 
