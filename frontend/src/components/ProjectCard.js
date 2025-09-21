@@ -83,7 +83,7 @@ const ProjectCard = ({ project, delay = 0 }) => {
             {project.title}
           </h3>
           
-          <p className="text-slate-300 text-sm leading-relaxed mb-4 line-clamp-3">
+          <p className="text-slate-300 text-sm leading-relaxed mb-4 line-clamp-3 text-justify">
             {project.description}
           </p>
 
