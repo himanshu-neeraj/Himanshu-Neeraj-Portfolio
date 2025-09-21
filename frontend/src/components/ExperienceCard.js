@@ -85,7 +85,7 @@ const ExperienceCard = ({ experience }) => {
         </div>
 
         {/* Action Button */}
-        <div className="absolute top-6 right-6">
+        <div className="absolute top-6 right-6 mr-32">
           <button className="p-2 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/30 text-cyan-300 hover:text-cyan-200 hover:scale-110 transition-all duration-300">
             <ExternalLink className="w-4 h-4" />
           </button>
