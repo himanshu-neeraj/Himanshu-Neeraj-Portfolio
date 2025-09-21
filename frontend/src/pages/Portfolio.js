@@ -359,7 +359,7 @@ const Portfolio = () => {
                   onChange={handleFormChange}
                   required
                   rows="5"
-                  className="w-full pl-12 pr-4 py-3 rounded-xl backdrop-blur-sm bg-gradient-to-br from-cyan-400/10 to-purple-400/10 border border-cyan-400/20 focus:border-cyan-400/40 text-white placeholder-slate-400 outline-none transition-all duration-300 resize-none"
+                  className="w-full pl-12 pr-4 py-3 rounded-xl backdrop-blur-sm bg-gradient-to-br from-cyan-400/10 to-purple-400/10 border border-cyan-400/20 focus:border-cyan-400/40 text-black placeholder-slate-500 outline-none transition-all duration-300 resize-none"
                   placeholder="Tell me about your project or just say hello..."
                 />
               </div>
