@@ -304,6 +304,95 @@ const Portfolio = () => {
             <p className="text-cyan-200">{personalInfo.location}</p>
           </div>
         </div>
+
+        {/* Contact Form */}
+        <div className="max-w-2xl mx-auto mt-16">
+          <h3 className="text-2xl font-black text-center mb-8 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300 font-mono uppercase tracking-wider">
+            GET IN TOUCH
+          </h3>
+          <form onSubmit={handleFormSubmit} className="space-y-6">
+            <div className="grid md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-black text-slate-300 mb-2 font-mono uppercase tracking-wide">
+                  NAME
+                </label>
+                <div className="relative">
+                  <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-cyan-400" />
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleFormChange}
+                    required
+                    className="w-full pl-12 pr-4 py-3 rounded-xl backdrop-blur-sm bg-gradient-to-br from-cyan-400/10 to-purple-400/10 border border-cyan-400/20 focus:border-cyan-400/40 text-white placeholder-slate-400 outline-none transition-all duration-300"
+                    placeholder="Your full name"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-black text-slate-300 mb-2 font-mono uppercase tracking-wide">
+                  EMAIL
+                </label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-purple-400" />
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleFormChange}
+                    required
+                    className="w-full pl-12 pr-4 py-3 rounded-xl backdrop-blur-sm bg-gradient-to-br from-purple-400/10 to-cyan-400/10 border border-purple-400/20 focus:border-purple-400/40 text-white placeholder-slate-400 outline-none transition-all duration-300"
+                    placeholder="your.email@example.com"
+                  />
+                </div>
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-black text-slate-300 mb-2 font-mono uppercase tracking-wide">
+                MESSAGE
+              </label>
+              <div className="relative">
+                <MessageSquare className="absolute left-3 top-4 w-5 h-5 text-cyan-400" />
+                <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleFormChange}
+                  required
+                  rows="5"
+                  className="w-full pl-12 pr-4 py-3 rounded-xl backdrop-blur-sm bg-gradient-to-br from-cyan-400/10 to-purple-400/10 border border-cyan-400/20 focus:border-cyan-400/40 text-white placeholder-slate-400 outline-none transition-all duration-300 resize-none"
+                  placeholder="Tell me about your project or just say hello..."
+                />
+              </div>
+            </div>
+            <div className="text-center">
+              <button
+                type="submit"
+                disabled={formStatus === 'sending'}
+                className={`group inline-flex items-center space-x-3 px-8 py-4 rounded-2xl backdrop-blur-xl bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/30 hover:border-cyan-400/50 text-cyan-100 font-black transition-all duration-500 hover:translate-y-[-4px] hover:shadow-2xl font-mono uppercase tracking-wide ${
+                  formStatus === 'sending' ? 'opacity-50 cursor-not-allowed' : ''
+                }`}
+              >
+                {formStatus === 'sending' ? (
+                  <>
+                    <div className="w-5 h-5 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
+                    <span>SENDING...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+                    <span>SEND MESSAGE</span>
+                  </>
+                )}
+              </button>
+              
+              {formStatus === 'success' && (
+                <p className="text-emerald-400 mt-4 font-mono uppercase tracking-wide">
+                  ✨ MESSAGE SENT SUCCESSFULLY!
+                </p>
+              )}
+            </div>
+          </form>
+        </div>
       </section>
 
       {/* Footer */}
