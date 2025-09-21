@@ -1,0 +1,244 @@
+import React, { useState, useEffect } from "react";
+import { Brain, Mail, Phone, MapPin, ExternalLink, Github, Linkedin, Download, Sparkles } from "lucide-react";
+import HeroSection from "../components/HeroSection";
+import ProjectCard from "../components/ProjectCard";
+import SkillCard from "../components/SkillCard";
+import ExperienceCard from "../components/ExperienceCard";
+import { personalInfo, skills, experience, education, projects, certifications, coreCompetencies } from "../mock";
+
+const Portfolio = () => {
+  const [loading, setLoading] = useState(true);
+  const [visibleSections, setVisibleSections] = useState({});
+
+  useEffect(() => {
+    // Simulate loading for the holographic effect
+    setTimeout(() => {
+      setLoading(false);
+    }, 3000);
+
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setVisibleSections(prev => ({
+              ...prev,
+              [entry.target.id]: true
+            }));
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    // Observe all sections after loading
+    setTimeout(() => {
+      document.querySelectorAll("section[id]").forEach((section) => {
+        observer.observe(section);
+      });
+    }, 3500);
+
+    return () => observer.disconnect();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="fixed inset-0 bg-gradient-to-br from-slate-950 via-blue-950 to-purple-950 flex items-center justify-center overflow-hidden">
+        <div className="relative">
+          {/* Holographic Loading Animation */}
+          <div className="absolute inset-0 animate-pulse">
+            <div className="w-64 h-64 rounded-full border border-cyan-400/30 animate-spin"></div>
+            <div className="absolute top-8 left-8 w-48 h-48 rounded-full border border-purple-400/20 animate-spin [animation-direction:reverse]"></div>
+            <div className="absolute top-16 left-16 w-32 h-32 rounded-full border border-blue-400/40 animate-spin"></div>
+          </div>
+          
+          {/* Materializing Text */}
+          <div className="text-center z-10 relative">
+            <div className="text-4xl font-light text-cyan-300 mb-4 animate-pulse">
+              <span className="inline-block opacity-0 animate-[fadeInUp_0.8s_0.5s_ease-out_forwards]">Initializing</span>
+              <span className="inline-block opacity-0 animate-[fadeInUp_0.8s_0.8s_ease-out_forwards] ml-2">AI</span>
+              <span className="inline-block opacity-0 animate-[fadeInUp_0.8s_1.1s_ease-out_forwards] ml-2">Portfolio</span>
+            </div>
+            <div className="flex justify-center space-x-1">
+              {[...Array(3)].map((_, i) => (
+                <div
+                  key={i}
+                  className={`w-2 h-2 bg-cyan-400 rounded-full animate-bounce`}
+                  style={{ animationDelay: `${i * 0.2}s` }}
+                ></div>
+              ))}
+            </div>
+          </div>
+
+          {/* Floating Code Particles */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            {[...Array(20)].map((_, i) => (
+              <div
+                key={i}
+                className={`absolute text-xs text-cyan-300/30 font-mono animate-float-${i % 3}`}
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  top: `${Math.random() * 100}%`,
+                  animationDelay: `${Math.random() * 3}s`,
+                }}
+              >
+                {['AI', '{ }', '0x', '[]', 'ML', '!=', '=>'][Math.floor(Math.random() * 7)]}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-purple-950 text-white overflow-x-hidden">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-slate-950/20 border-b border-cyan-400/20">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex justify-between items-center">
+            <div className="text-xl font-light text-cyan-300">
+              {personalInfo.name}
+            </div>
+            <div className="hidden md:flex space-x-8 text-sm">
+              {['About', 'Skills', 'Experience', 'Projects', 'Contact'].map((item) => (
+                <a
+                  key={item}
+                  href={`#${item.toLowerCase()}`}
+                  className="text-slate-300 hover:text-cyan-300 transition-all duration-300 hover:translate-y-[-2px]"
+                >
+                  {item}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <HeroSection personalInfo={personalInfo} />
+
+      {/* About Section */}
+      <section id="about" className={`py-24 px-6 transition-all duration-1000 ${visibleSections.about ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl font-light text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300">
+            About Me
+          </h2>
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <p className="text-lg text-slate-300 leading-relaxed">
+                {personalInfo.bio}
+              </p>
+              <div className="grid grid-cols-2 gap-4 mt-8">
+                {coreCompetencies.slice(0, 4).map((competency, index) => (
+                  <div key={index} className="p-4 rounded-lg backdrop-blur-sm bg-gradient-to-br from-cyan-400/10 to-purple-400/10 border border-cyan-400/20">
+                    <p className="text-sm text-cyan-200">{competency}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="relative">
+              <div className="aspect-square rounded-2xl bg-gradient-to-br from-cyan-400/20 to-purple-400/20 backdrop-blur-sm border border-cyan-400/30 p-8 flex items-center justify-center">
+                <div className="text-center">
+                  <Brain className="w-24 h-24 text-cyan-300 mx-auto mb-4 animate-pulse" />
+                  <h3 className="text-2xl font-light text-cyan-300 mb-2">AI Enthusiast</h3>
+                  <p className="text-slate-400">Exploring the boundaries of artificial intelligence</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section id="skills" className={`py-24 px-6 transition-all duration-1000 ${visibleSections.skills ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl font-light text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-cyan-300">
+            Skills & Expertise
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {skills.map((skill, index) => (
+              <SkillCard key={index} skill={skill} delay={index * 0.1} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section id="experience" className={`py-24 px-6 transition-all duration-1000 ${visibleSections.experience ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl font-light text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300">
+            Experience & Education
+          </h2>
+          <div className="space-y-8">
+            {experience.map((exp, index) => (
+              <ExperienceCard key={index} experience={exp} />
+            ))}
+            <div className="grid md:grid-cols-2 gap-6 mt-12">
+              {education.map((edu, index) => (
+                <div key={index} className="p-6 rounded-xl backdrop-blur-sm bg-gradient-to-br from-purple-400/10 to-cyan-400/10 border border-purple-400/20">
+                  <h4 className="text-xl font-medium text-purple-300 mb-2">{edu.degree}</h4>
+                  <p className="text-slate-300 mb-1">{edu.institution}</p>
+                  <p className="text-sm text-slate-400">{edu.duration}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className={`py-24 px-6 transition-all duration-1000 ${visibleSections.projects ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-5xl font-light text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-cyan-300">
+            Featured Projects
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {projects.map((project, index) => (
+              <ProjectCard key={project.id} project={project} delay={index * 0.1} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className={`py-24 px-6 transition-all duration-1000 ${visibleSections.contact ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-5xl font-light mb-16 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300">
+            Let's Connect
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            <a href={`mailto:${personalInfo.email}`} className="group p-6 rounded-xl backdrop-blur-sm bg-gradient-to-br from-cyan-400/10 to-purple-400/10 border border-cyan-400/20 hover:border-cyan-400/40 transition-all duration-300 hover:translate-y-[-4px]">
+              <Mail className="w-8 h-8 text-cyan-300 mx-auto mb-4 group-hover:scale-110 transition-transform" />
+              <p className="text-cyan-200">{personalInfo.email}</p>
+            </a>
+            <a href={`tel:${personalInfo.phone}`} className="group p-6 rounded-xl backdrop-blur-sm bg-gradient-to-br from-purple-400/10 to-cyan-400/10 border border-purple-400/20 hover:border-purple-400/40 transition-all duration-300 hover:translate-y-[-4px]">
+              <Phone className="w-8 h-8 text-purple-300 mx-auto mb-4 group-hover:scale-110 transition-transform" />
+              <p className="text-purple-200">{personalInfo.phone}</p>
+            </a>
+            <div className="group p-6 rounded-xl backdrop-blur-sm bg-gradient-to-br from-cyan-400/10 to-purple-400/10 border border-cyan-400/20">
+              <MapPin className="w-8 h-8 text-cyan-300 mx-auto mb-4" />
+              <p className="text-cyan-200">{personalInfo.location}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-6 border-t border-cyan-400/20 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto text-center">
+          <p className="text-slate-400 mb-4">
+            © 2025 {personalInfo.name}. Crafted with AI and creativity.
+          </p>
+          <div className="flex justify-center space-x-6">
+            <Sparkles className="w-5 h-5 text-cyan-300" />
+            <span className="text-slate-400 text-sm">Powered by Innovation</span>
+            <Sparkles className="w-5 h-5 text-purple-300" />
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default Portfolio;
