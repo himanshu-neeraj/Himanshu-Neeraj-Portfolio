@@ -13,7 +13,7 @@ export const personalInfo = {
 export const skills = [
   {
     category: "AI & Machine Learning",
-    items: ["Open Router", "Yupp", "Wispr Flow", "Emily", "Fireflies.ai", "Claude", "Crystal", "Phot.ai", "Supergrow", "Perplexity", "Happenstance.ai", "NotebookLM", "Numerous.ai", "Suno", "Flick", "Humanic.ai", "Happyscribe", "Lyzer.ai", "Vapi.ai", "Ollama", "Emergent", "ChatGPT", "Grok", "MidJourney", "Google Gemini", "Gronola", "Jerry"],
+    items: ["Open Router.ai", "Yupp.ai", "Wispr Flow.ai", "Emily.ai", "Fireflies.ai", "Claude.ai", "Crystal.ai", "Phot.ai", "Supergrow.ai", "Perplexity.ai", "Happenstance.ai", "NotebookLM.ai", "Numerous.ai", "Suno.ai", "Flick.ai", "Humanic.ai", "Happyscribe.ai", "Lyzer.ai", "Vapi.ai", "Ollama.ai", "Emergent.ai", "ChatGPT", "Grok.ai", "MidJourney.ai", "Google Gemini", "Gronola.ai", "Jerry.ai"],
     icon: "Brain"
   },
   {
@@ -28,7 +28,7 @@ export const skills = [
   },
   {
     category: "Technical Tools",
-    items: ["Microsoft Office 365", "Excel", "PowerPoint", "Workflow Automation"],
+    items: ["Microsoft Office 365", "Programming Languages", "Productivity & Collaboration", "Workflow Automation"],
     icon: "Code2"
   }
 ];
