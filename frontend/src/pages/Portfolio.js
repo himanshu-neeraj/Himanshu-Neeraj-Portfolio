@@ -43,7 +43,22 @@ const Portfolio = () => {
 
   if (loading) {
     return (
-      <div className="fixed inset-0 bg-gradient-to-br from-slate-950 via-blue-950 to-purple-950 flex items-center justify-center overflow-hidden">
+      <div className="fixed inset-0 bg-gradient-to-br from-black via-slate-950 to-purple-900 flex items-center justify-center overflow-hidden">
+        {/* Starry Background for Loading */}
+        <div className="absolute inset-0 overflow-hidden">
+          {[...Array(50)].map((_, i) => (
+            <div
+              key={i}
+              className={`absolute w-1 h-1 bg-white rounded-full animate-pulse opacity-${[30, 50, 70][Math.floor(Math.random() * 3)]}`}
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 3}s`,
+              }}
+            />
+          ))}
+        </div>
+        
         <div className="relative">
           {/* Holographic Loading Animation */}
           <div className="absolute inset-0 animate-pulse">
@@ -54,10 +69,10 @@ const Portfolio = () => {
           
           {/* Materializing Text */}
           <div className="text-center z-10 relative">
-            <div className="text-4xl font-light text-cyan-300 mb-4 animate-pulse">
-              <span className="inline-block opacity-0 animate-[fadeInUp_0.8s_0.5s_ease-out_forwards]">Initializing</span>
+            <div className="text-4xl font-black text-cyan-300 mb-4 animate-pulse font-mono uppercase tracking-wider">
+              <span className="inline-block opacity-0 animate-[fadeInUp_0.8s_0.5s_ease-out_forwards]">INITIALIZING</span>
               <span className="inline-block opacity-0 animate-[fadeInUp_0.8s_0.8s_ease-out_forwards] ml-2">AI</span>
-              <span className="inline-block opacity-0 animate-[fadeInUp_0.8s_1.1s_ease-out_forwards] ml-2">Portfolio</span>
+              <span className="inline-block opacity-0 animate-[fadeInUp_0.8s_1.1s_ease-out_forwards] ml-2">PORTFOLIO</span>
             </div>
             <div className="flex justify-center space-x-1">
               {[...Array(3)].map((_, i) => (
