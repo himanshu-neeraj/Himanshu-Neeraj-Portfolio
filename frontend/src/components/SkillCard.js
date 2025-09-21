@@ -43,7 +43,7 @@ const SkillCard = ({ skill, delay = 0 }) => {
           {skill.items.map((item, index) => (
             <div 
               key={index}
-              className="text-xs text-slate-300 p-2 rounded-lg bg-gradient-to-r from-cyan-500/5 to-purple-500/5 border border-cyan-400/10 hover:border-cyan-400/20 transition-all duration-300 hover:translate-x-1 text-justify"
+              className="text-xs text-slate-300 p-2 rounded-lg bg-gradient-to-r from-cyan-500/5 to-purple-500/5 border border-cyan-400/10 hover:border-cyan-400/20 transition-all duration-300 hover:translate-x-1 text-center"
             >
               {item}
             </div>
