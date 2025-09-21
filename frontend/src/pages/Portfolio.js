@@ -203,21 +203,30 @@ const Portfolio = () => {
       <section id="experience" className={`py-12 px-6 transition-all duration-1000 relative z-10 ${visibleSections.experience ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl font-black text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300 font-mono uppercase tracking-wider">
-            EXPERIENCE & EDUCATION
+            EXPERIENCE
           </h2>
           <div className="space-y-8">
             {experience.map((exp, index) => (
               <ExperienceCard key={index} experience={exp} />
             ))}
-            <div className="grid md:grid-cols-2 gap-6 mt-12">
-              {education.map((edu, index) => (
-                <div key={index} className="p-6 rounded-xl backdrop-blur-sm bg-gradient-to-br from-purple-400/10 to-cyan-400/10 border border-purple-400/20">
-                  <h4 className="text-xl font-black text-purple-300 mb-2 font-mono uppercase">{edu.degree}</h4>
-                  <p className="text-slate-300 mb-1 text-justify">{edu.institution}</p>
-                  <p className="text-sm text-slate-400">{edu.duration}</p>
-                </div>
-              ))}
-            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Education Section */}
+      <section id="education" className={`py-12 px-6 transition-all duration-1000 relative z-10 ${visibleSections.education ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl font-black text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-cyan-300 font-mono uppercase tracking-wider">
+            EDUCATION
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {education.map((edu, index) => (
+              <div key={index} className="p-6 rounded-xl backdrop-blur-sm bg-gradient-to-br from-purple-400/10 to-cyan-400/10 border border-purple-400/20">
+                <h4 className="text-xl font-black text-purple-300 mb-2 font-mono uppercase text-center">{edu.degree}</h4>
+                <p className="text-slate-300 mb-1 text-center">{edu.institution}</p>
+                <p className="text-sm text-slate-400 text-center">{edu.duration}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
