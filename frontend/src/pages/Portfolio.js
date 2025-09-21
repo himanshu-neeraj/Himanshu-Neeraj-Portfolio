@@ -9,6 +9,34 @@ import { personalInfo, skills, experience, education, projects, certifications, 
 const Portfolio = () => {
   const [loading, setLoading] = useState(true);
   const [visibleSections, setVisibleSections] = useState({});
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+  const [formStatus, setFormStatus] = useState('');
+
+  const handleFormChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    setFormStatus('sending');
+    
+    // Simulate form submission (replace with actual backend call later)
+    setTimeout(() => {
+      setFormStatus('success');
+      setFormData({ name: '', email: '', message: '' });
+      
+      setTimeout(() => {
+        setFormStatus('');
+      }, 3000);
+    }, 1000);
+  };
 
   useEffect(() => {
     // Simulate loading for the holographic effect
