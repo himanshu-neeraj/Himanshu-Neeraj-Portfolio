@@ -19,13 +19,13 @@ const ExperienceCard = ({ experience }) => {
             </h4>
           </div>
           
-          <div className="flex flex-col md:items-end space-y-2">
-            <div className="flex items-center space-x-2 text-slate-300">
+          <div className="flex flex-col md:items-center space-y-2 text-center">
+            <div className="flex items-center justify-center space-x-2 text-slate-300">
               <Calendar className="w-4 h-4" />
               <span className="text-sm">{experience.duration}</span>
             </div>
             {experience.location && (
-              <div className="flex items-center space-x-2 text-slate-300">
+              <div className="flex items-center justify-center space-x-2 text-slate-300">
                 <MapPin className="w-4 h-4" />
                 <span className="text-sm">{experience.location}</span>
               </div>
