@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,6 +6,11 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field
+from models import (
+    Profile, ProfileCreate, Skill, SkillCreate, Experience, ExperienceCreate,
+    Education, EducationCreate, Project, ProjectCreate, Certification, CertificationCreate,
+    Competency, CompetencyCreate, Contact, ContactCreate, ContactResponse
+)
 from typing import List
 import uuid
 from datetime import datetime
