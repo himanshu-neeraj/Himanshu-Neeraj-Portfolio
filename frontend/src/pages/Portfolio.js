@@ -92,7 +92,27 @@ const Portfolio = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-purple-950 text-white overflow-x-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-black via-slate-950 to-purple-900 text-white overflow-x-hidden relative">
+      {/* Starry Background */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        {/* Twinkling Stars */}
+        {[...Array(100)].map((_, i) => (
+          <div
+            key={i}
+            className={`absolute w-1 h-1 bg-white rounded-full animate-pulse opacity-${[30, 50, 70, 90][Math.floor(Math.random() * 4)]}`}
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 3}s`,
+              animationDuration: `${2 + Math.random() * 2}s`,
+            }}
+          />
+        ))}
+        
+        {/* Nebula Effect */}
+        <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-purple-900/40 via-blue-900/20 to-transparent blur-3xl"></div>
+        <div className="absolute bottom-0 left-1/4 right-1/4 h-1/3 bg-gradient-to-t from-cyan-800/30 via-purple-800/20 to-transparent blur-2xl"></div>
+      </div>
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-slate-950/20 border-b border-cyan-400/20">
         <div className="max-w-7xl mx-auto px-6 py-4">
