@@ -107,9 +107,9 @@ const HeroSection = ({ personalInfo }) => {
         <div className={`transition-all duration-2000 delay-1500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
           <a 
             href="#about"
-            className="group inline-flex items-center space-x-3 px-8 py-4 rounded-2xl backdrop-blur-xl bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/30 hover:border-cyan-400/50 text-cyan-100 font-medium transition-all duration-500 hover:translate-y-[-4px] hover:shadow-2xl"
+            className="group inline-flex items-center space-x-3 px-8 py-4 rounded-2xl backdrop-blur-xl bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/30 hover:border-cyan-400/50 text-cyan-100 font-black transition-all duration-500 hover:translate-y-[-4px] hover:shadow-2xl font-mono uppercase tracking-wide"
           >
-            <span>Explore My Journey</span>
+            <span>EXPLORE MY JOURNEY</span>
             <ChevronDown className="w-5 h-5 group-hover:translate-y-1 transition-transform duration-300" />
           </a>
         </div>
