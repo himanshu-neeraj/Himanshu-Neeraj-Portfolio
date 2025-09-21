@@ -171,10 +171,10 @@ const Portfolio = () => {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className={`py-24 px-6 transition-all duration-1000 ${visibleSections.skills ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
+      <section id="skills" className={`py-12 px-6 transition-all duration-1000 relative z-10 ${visibleSections.skills ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-light text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-cyan-300">
-            Skills & Expertise
+          <h2 className="text-4xl font-black text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-cyan-300 font-mono uppercase tracking-wider">
+            SKILLS & EXPERTISE
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {skills.map((skill, index) => (
