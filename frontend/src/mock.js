@@ -48,7 +48,7 @@ export const experience = [
       "Set up professional studio with 3-point lighting and soundproofing",
       "Conducted competitor analysis and developed trend-driven content strategies"
     ],
-    technologies: ["Adobe Premiere Pro", "Filmora", "Runway", "Descript", "ChatGPT", "MidJourney"]
+    technologies: ["Adobe Premiere Pro", "Filmora", "Emergent", "Open Router", "Claude", "ChatGPT"]
   }
 ];
 
