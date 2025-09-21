@@ -255,14 +255,14 @@ const Portfolio = () => {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 border-t border-cyan-400/20 backdrop-blur-sm">
+      <footer className="py-8 px-6 border-t border-cyan-400/20 backdrop-blur-sm relative z-10">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-slate-400 mb-4">
-            © 2025 {personalInfo.name}. Crafted with AI and creativity.
+          <p className="text-slate-400 mb-4 font-mono uppercase tracking-wide">
+            © 2025 {personalInfo.name}. CRAFTED WITH AI AND CREATIVITY.
           </p>
           <div className="flex justify-center space-x-6">
             <Sparkles className="w-5 h-5 text-cyan-300" />
-            <span className="text-slate-400 text-sm">Powered by Innovation</span>
+            <span className="text-slate-400 text-sm font-mono uppercase tracking-wide">POWERED BY INNOVATION</span>
             <Sparkles className="w-5 h-5 text-purple-300" />
           </div>
         </div>
