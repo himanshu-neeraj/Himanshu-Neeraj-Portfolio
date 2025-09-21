@@ -222,24 +222,34 @@ const Portfolio = () => {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className={`py-24 px-6 transition-all duration-1000 ${visibleSections.contact ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
+      <section id="contact" className={`py-12 px-6 transition-all duration-1000 relative z-10 ${visibleSections.contact ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-5xl font-light mb-16 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300">
-            Let's Connect
+          <h2 className="text-4xl font-black mb-12 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300 font-mono uppercase tracking-wider">
+            LET'S CONNECT
           </h2>
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             <a href={`mailto:${personalInfo.email}`} className="group p-6 rounded-xl backdrop-blur-sm bg-gradient-to-br from-cyan-400/10 to-purple-400/10 border border-cyan-400/20 hover:border-cyan-400/40 transition-all duration-300 hover:translate-y-[-4px]">
               <Mail className="w-8 h-8 text-cyan-300 mx-auto mb-4 group-hover:scale-110 transition-transform" />
-              <p className="text-cyan-200">{personalInfo.email}</p>
+              <p className="text-cyan-200 text-sm break-words">{personalInfo.email}</p>
             </a>
             <a href={`tel:${personalInfo.phone}`} className="group p-6 rounded-xl backdrop-blur-sm bg-gradient-to-br from-purple-400/10 to-cyan-400/10 border border-purple-400/20 hover:border-purple-400/40 transition-all duration-300 hover:translate-y-[-4px]">
               <Phone className="w-8 h-8 text-purple-300 mx-auto mb-4 group-hover:scale-110 transition-transform" />
               <p className="text-purple-200">{personalInfo.phone}</p>
             </a>
-            <div className="group p-6 rounded-xl backdrop-blur-sm bg-gradient-to-br from-cyan-400/10 to-purple-400/10 border border-cyan-400/20">
-              <MapPin className="w-8 h-8 text-cyan-300 mx-auto mb-4" />
-              <p className="text-cyan-200">{personalInfo.location}</p>
-            </div>
+            <a href="https://www.linkedin.com/in/himanshuneeraj" target="_blank" rel="noopener noreferrer" className="group p-6 rounded-xl backdrop-blur-sm bg-gradient-to-br from-blue-400/10 to-cyan-400/10 border border-blue-400/20 hover:border-blue-400/40 transition-all duration-300 hover:translate-y-[-4px]">
+              <Linkedin className="w-8 h-8 text-blue-300 mx-auto mb-4 group-hover:scale-110 transition-transform" />
+              <p className="text-blue-200">LinkedIn</p>
+            </a>
+            <a href="https://www.youtube.com/@TheHimsShow" target="_blank" rel="noopener noreferrer" className="group p-6 rounded-xl backdrop-blur-sm bg-gradient-to-br from-red-400/10 to-pink-400/10 border border-red-400/20 hover:border-red-400/40 transition-all duration-300 hover:translate-y-[-4px]">
+              <svg className="w-8 h-8 text-red-300 mx-auto mb-4 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.186a2.999 2.999 0 0 0-2.109-2.109C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.389.532A2.999 2.999 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a2.999 2.999 0 0 0 2.109 2.109C4.495 20.455 12 20.455 12 20.455s7.505 0 9.389-.532a2.999 2.999 0 0 0 2.109-2.109C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.546 15.569V8.431l6.272 3.569-6.272 3.569z"/>
+              </svg>
+              <p className="text-red-200">YouTube</p>
+            </a>
+          </div>
+          <div className="p-6 rounded-xl backdrop-blur-sm bg-gradient-to-br from-cyan-400/10 to-purple-400/10 border border-cyan-400/20">
+            <MapPin className="w-8 h-8 text-cyan-300 mx-auto mb-4" />
+            <p className="text-cyan-200">{personalInfo.location}</p>
           </div>
         </div>
       </section>
