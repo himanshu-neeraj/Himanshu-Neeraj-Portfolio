@@ -67,7 +67,7 @@ const HeroSection = ({ personalInfo }) => {
         <div className={`relative mb-8 transition-all duration-2000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
           <div className="relative p-8 rounded-3xl backdrop-blur-2xl bg-gradient-to-br from-white/5 to-white/2 border border-white/10 shadow-2xl">
             <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-cyan-400/10 to-purple-400/10 animate-pulse"></div>
-            <h1 className="relative text-6xl md:text-8xl font-extralight tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-blue-200 to-purple-200 animate-gradient">
+            <h1 className="relative text-6xl md:text-8xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-blue-200 to-purple-200 animate-gradient font-mono uppercase">
               {personalInfo.name}
             </h1>
             
