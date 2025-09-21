@@ -9,7 +9,7 @@ const ExperienceCard = ({ experience }) => {
       <div className="relative p-8 rounded-2xl backdrop-blur-xl bg-gradient-to-br from-white/8 to-white/4 border border-white/10 group-hover:border-cyan-400/30 transition-all duration-500">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 text-center">
           <div>
             <h3 className="text-2xl font-black text-white mb-2 group-hover:text-cyan-300 transition-colors duration-300 font-mono uppercase tracking-wide">
               {experience.position}
