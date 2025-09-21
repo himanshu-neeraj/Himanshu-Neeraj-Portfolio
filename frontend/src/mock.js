@@ -13,7 +13,7 @@ export const personalInfo = {
 export const skills = [
   {
     category: "AI & Machine Learning",
-    items: ["Generative AI Tools", "ChatGPT", "MidJourney", "Runway", "Google Gemini", "Synthesia", "Descript"],
+    items: ["Open Router", "Yupp", "Wispr Flow", "Emily", "Fireflies.ai", "Claude", "Crystal", "Phot.ai", "Supergrow", "Perplexity", "Happenstance.ai", "NotebookLM", "Numerous.ai", "Suno", "Flick", "Humanic.ai", "Happyscribe", "Lyzer.ai", "Vapi.ai", "Ollama", "Emergent", "ChatGPT", "Grok", "MidJourney", "Google Gemini", "Gronola", "Jerry"],
     icon: "Brain"
   },
   {
@@ -23,7 +23,7 @@ export const skills = [
   },
   {
     category: "Creative & Design",
-    items: ["Adobe Premiere Pro", "Photoshop", "Firefly", "Video Editing", "Cinematography"],
+    items: ["Adobe Premiere Pro", "Photoshop", "Firefly", "Wondershare Filmora", "Canva", "Video Editing", "Cinematography"],
     icon: "Palette"
   },
   {
