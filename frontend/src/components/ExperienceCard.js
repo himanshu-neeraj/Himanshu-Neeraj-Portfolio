@@ -62,7 +62,7 @@ const ExperienceCard = ({ experience }) => {
                   className="flex items-start space-x-3 text-slate-300"
                 >
                   <div className="w-2 h-2 rounded-full bg-gradient-to-r from-cyan-400 to-purple-400 mt-2 flex-shrink-0"></div>
-                  <span className="text-sm leading-relaxed">{achievement}</span>
+                  <span className="text-sm leading-relaxed text-justify">{achievement}</span>
                 </li>
               ))}
             </ul>
