@@ -9,8 +9,8 @@ const ExperienceCard = ({ experience }) => {
       <div className="relative p-8 rounded-2xl backdrop-blur-xl bg-gradient-to-br from-white/8 to-white/4 border border-white/10 group-hover:border-cyan-400/30 transition-all duration-500">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 text-center">
-          <div>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+          <div className="text-left">
             <h3 className="text-2xl font-black text-white mb-2 group-hover:text-cyan-300 transition-colors duration-300 font-mono uppercase tracking-wide">
               {experience.position}
             </h3>
@@ -19,13 +19,13 @@ const ExperienceCard = ({ experience }) => {
             </h4>
           </div>
           
-          <div className="flex flex-col md:items-center space-y-2 text-center">
-            <div className="flex items-center justify-center space-x-2 text-slate-300">
+          <div className="flex flex-col md:items-end space-y-2 text-right">
+            <div className="flex items-center justify-end space-x-2 text-slate-300">
               <Calendar className="w-4 h-4" />
               <span className="text-sm">{experience.duration}</span>
             </div>
             {experience.location && (
-              <div className="flex items-center justify-center space-x-2 text-slate-300">
+              <div className="flex items-center justify-end space-x-2 text-slate-300">
                 <MapPin className="w-4 h-4" />
                 <span className="text-sm">{experience.location}</span>
               </div>
