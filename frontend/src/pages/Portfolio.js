@@ -341,7 +341,7 @@ const Portfolio = () => {
                     value={formData.email}
                     onChange={handleFormChange}
                     required
-                    className="w-full pl-12 pr-4 py-3 rounded-xl backdrop-blur-sm bg-gradient-to-br from-purple-400/10 to-cyan-400/10 border border-purple-400/20 focus:border-purple-400/40 text-white placeholder-slate-400 outline-none transition-all duration-300"
+                    className="w-full pl-12 pr-4 py-3 rounded-xl backdrop-blur-sm bg-gradient-to-br from-purple-400/10 to-cyan-400/10 border border-purple-400/20 focus:border-purple-400/40 text-black placeholder-slate-500 outline-none transition-all duration-300"
                     placeholder="your.email@example.com"
                   />
                 </div>
