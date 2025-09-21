@@ -39,11 +39,11 @@ const SkillCard = ({ skill, delay = 0 }) => {
         </h3>
 
         {/* Skills List */}
-        <div className="space-y-2">
+        <div className="space-y-2 max-h-40 overflow-y-auto">
           {skill.items.map((item, index) => (
             <div 
               key={index}
-              className="text-sm text-slate-300 p-2 rounded-lg bg-gradient-to-r from-cyan-500/5 to-purple-500/5 border border-cyan-400/10 hover:border-cyan-400/20 transition-all duration-300 hover:translate-x-1"
+              className="text-xs text-slate-300 p-2 rounded-lg bg-gradient-to-r from-cyan-500/5 to-purple-500/5 border border-cyan-400/10 hover:border-cyan-400/20 transition-all duration-300 hover:translate-x-1 text-justify"
             >
               {item}
             </div>
