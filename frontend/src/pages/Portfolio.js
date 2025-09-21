@@ -185,10 +185,10 @@ const Portfolio = () => {
       </section>
 
       {/* Experience Section */}
-      <section id="experience" className={`py-24 px-6 transition-all duration-1000 ${visibleSections.experience ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
+      <section id="experience" className={`py-12 px-6 transition-all duration-1000 relative z-10 ${visibleSections.experience ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-light text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300">
-            Experience & Education
+          <h2 className="text-4xl font-black text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300 font-mono uppercase tracking-wider">
+            EXPERIENCE & EDUCATION
           </h2>
           <div className="space-y-8">
             {experience.map((exp, index) => (
@@ -197,8 +197,8 @@ const Portfolio = () => {
             <div className="grid md:grid-cols-2 gap-6 mt-12">
               {education.map((edu, index) => (
                 <div key={index} className="p-6 rounded-xl backdrop-blur-sm bg-gradient-to-br from-purple-400/10 to-cyan-400/10 border border-purple-400/20">
-                  <h4 className="text-xl font-medium text-purple-300 mb-2">{edu.degree}</h4>
-                  <p className="text-slate-300 mb-1">{edu.institution}</p>
+                  <h4 className="text-xl font-black text-purple-300 mb-2 font-mono uppercase">{edu.degree}</h4>
+                  <p className="text-slate-300 mb-1 text-justify">{edu.institution}</p>
                   <p className="text-sm text-slate-400">{edu.duration}</p>
                 </div>
               ))}
