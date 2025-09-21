@@ -78,10 +78,10 @@ const HeroSection = ({ personalInfo }) => {
 
         {/* Title with Typewriter Effect */}
         <div className={`mb-6 transition-all duration-2000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
-          <h2 className="text-2xl md:text-4xl font-light text-cyan-100 mb-4">
+          <h2 className="text-2xl md:text-4xl font-black text-cyan-100 mb-4 font-mono uppercase tracking-wide">
             {personalInfo.title}
           </h2>
-          <p className="text-xl md:text-2xl text-slate-300 font-extralight italic">
+          <p className="text-xl md:text-2xl text-slate-300 font-light italic text-justify">
             "{personalInfo.tagline}"
           </p>
         </div>
