@@ -44,7 +44,7 @@ const ExperienceCard = ({ experience }) => {
             onClick={() => setIsExpanded(!isExpanded)}
             className="flex items-center space-x-2 text-cyan-300 hover:text-cyan-200 transition-colors duration-300"
           >
-            <span className="font-medium">Key Achievements</span>
+            <span className="font-black font-mono uppercase tracking-wide">KEY ACHIEVEMENTS</span>
             {isExpanded ? (
               <ChevronUp className="w-4 h-4" />
             ) : (
