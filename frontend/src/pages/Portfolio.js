@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Brain, Mail, Phone, MapPin, ExternalLink, Github, Linkedin, Download, Sparkles } from "lucide-react";
+import { Brain, Mail, Phone, MapPin, ExternalLink, Github, Linkedin, Download, Sparkles, Send, User, MessageSquare } from "lucide-react";
 import HeroSection from "../components/HeroSection";
 import ProjectCard from "../components/ProjectCard";
 import SkillCard from "../components/SkillCard";
