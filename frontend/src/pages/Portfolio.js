@@ -114,18 +114,18 @@ const Portfolio = () => {
         <div className="absolute bottom-0 left-1/4 right-1/4 h-1/3 bg-gradient-to-t from-cyan-800/30 via-purple-800/20 to-transparent blur-2xl"></div>
       </div>
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-slate-950/20 border-b border-cyan-400/20">
+      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-black/20 border-b border-cyan-400/20">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex justify-between items-center">
-            <div className="text-xl font-light text-cyan-300">
+            <div className="text-xl font-black text-cyan-300 font-mono uppercase tracking-wider">
               {personalInfo.name}
             </div>
-            <div className="hidden md:flex space-x-8 text-sm">
+            <div className="hidden md:flex space-x-8 text-sm font-mono uppercase tracking-wide">
               {['About', 'Skills', 'Experience', 'Projects', 'Contact'].map((item) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className="text-slate-300 hover:text-cyan-300 transition-all duration-300 hover:translate-y-[-2px]"
+                  className="text-slate-300 hover:text-cyan-300 transition-all duration-300 hover:translate-y-[-2px] font-bold"
                 >
                   {item}
                 </a>
