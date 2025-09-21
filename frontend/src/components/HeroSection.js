@@ -96,8 +96,8 @@ const HeroSection = ({ personalInfo }) => {
             <div key={index} className="group">
               <div className="p-6 rounded-2xl backdrop-blur-xl bg-gradient-to-br from-white/8 to-white/4 border border-white/10 hover:border-cyan-400/30 transition-all duration-500 hover:translate-y-[-8px] hover:shadow-2xl">
                 <item.icon className="w-8 h-8 text-cyan-300 mx-auto mb-3 group-hover:scale-110 transition-transform duration-300" />
-                <h3 className="text-lg font-medium text-white mb-1">{item.text}</h3>
-                <p className="text-sm text-slate-400">{item.desc}</p>
+                <h3 className="text-lg font-black text-white mb-1 font-mono uppercase tracking-wide">{item.text}</h3>
+                <p className="text-sm text-slate-400 text-justify">{item.desc}</p>
               </div>
             </div>
           ))}
