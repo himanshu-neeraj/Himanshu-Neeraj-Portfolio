@@ -19,6 +19,16 @@ const Portfolio = () => {
   });
   const [formStatus, setFormStatus] = useState('');
 
+  // State for API data
+  const [personalInfo, setPersonalInfo] = useState(null);
+  const [skills, setSkills] = useState([]);
+  const [experience, setExperience] = useState([]);
+  const [education, setEducation] = useState([]);
+  const [projects, setProjects] = useState([]);
+  const [certifications, setCertifications] = useState([]);
+  const [coreCompetencies, setCoreCompetencies] = useState([]);
+  const [dataLoading, setDataLoading] = useState(true);
+
   const handleFormChange = (e) => {
     setFormData({
       ...formData,
@@ -26,20 +36,69 @@ const Portfolio = () => {
     });
   };
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
     setFormStatus('sending');
     
-    // Simulate form submission (replace with actual backend call later)
-    setTimeout(() => {
-      setFormStatus('success');
-      setFormData({ name: '', email: '', message: '' });
+    try {
+      const response = await axios.post(`${API}/contact`, formData);
       
-      setTimeout(() => {
-        setFormStatus('');
-      }, 3000);
-    }, 1000);
+      if (response.data.success) {
+        setFormStatus('success');
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        setFormStatus('error');
+      }
+    } catch (error) {
+      console.error('Contact form error:', error);
+      setFormStatus('error');
+    }
+    
+    setTimeout(() => {
+      setFormStatus('');
+    }, 3000);
   };
+
+  // Fetch data from APIs
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [
+          profileRes,
+          skillsRes,
+          experienceRes,
+          educationRes,
+          projectsRes,
+          certificationsRes,
+          competenciesRes
+        ] = await Promise.all([
+          axios.get(`${API}/profile`),
+          axios.get(`${API}/skills`),
+          axios.get(`${API}/experience`),
+          axios.get(`${API}/education`),
+          axios.get(`${API}/projects`),
+          axios.get(`${API}/certifications`),
+          axios.get(`${API}/competencies`)
+        ]);
+
+        setPersonalInfo(profileRes.data);
+        setSkills(skillsRes.data);
+        setExperience(experienceRes.data);
+        setEducation(educationRes.data);
+        setProjects(projectsRes.data);
+        setCertifications(certificationsRes.data);
+        setCoreCompetencies(competenciesRes.data);
+        
+        setDataLoading(false);
+      } catch (error) {
+        console.error('Failed to fetch data:', error);
+        setDataLoading(false);
+        // You could add fallback to mock data here if needed
+      }
+    };
+
+    fetchData();
+  }, []);
 
   useEffect(() => {
     // Simulate loading for the holographic effect
