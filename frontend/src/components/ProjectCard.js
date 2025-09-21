@@ -79,7 +79,7 @@ const ProjectCard = ({ project, delay = 0 }) => {
 
         {/* Content */}
         <div className="p-6">
-          <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-cyan-300 transition-colors duration-300">
+          <h3 className="text-xl font-black text-white mb-3 group-hover:text-cyan-300 transition-colors duration-300 font-mono uppercase tracking-wide">
             {project.title}
           </h3>
           
