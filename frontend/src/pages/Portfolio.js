@@ -173,11 +173,11 @@ const Portfolio = () => {
               </div>
             </div>
             <div className="relative">
-              <div className="aspect-square rounded-2xl bg-gradient-to-br from-cyan-400/20 to-purple-400/20 backdrop-blur-sm border border-cyan-400/30 p-8 flex items-center justify-center">
+              <div className="w-80 h-64 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-purple-400/20 backdrop-blur-sm border border-cyan-400/30 p-6 flex items-center justify-center mx-auto">
                 <div className="text-center">
-                  <Brain className="w-24 h-24 text-cyan-300 mx-auto mb-4 animate-pulse" />
-                  <h3 className="text-2xl font-black text-cyan-300 mb-2 font-mono uppercase">AI ENTHUSIAST</h3>
-                  <p className="text-slate-400 text-justify">Exploring the boundaries of artificial intelligence</p>
+                  <Brain className="w-16 h-16 text-cyan-300 mx-auto mb-3 animate-pulse" />
+                  <h3 className="text-xl font-black text-cyan-300 mb-2 font-mono uppercase">AI ENTHUSIAST</h3>
+                  <p className="text-slate-400 text-center text-sm">Exploring the boundaries of artificial intelligence</p>
                 </div>
               </div>
             </div>
