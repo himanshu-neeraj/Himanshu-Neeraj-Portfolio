@@ -139,20 +139,20 @@ const Portfolio = () => {
       <HeroSection personalInfo={personalInfo} />
 
       {/* About Section */}
-      <section id="about" className={`py-24 px-6 transition-all duration-1000 ${visibleSections.about ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
+      <section id="about" className={`py-12 px-6 transition-all duration-1000 relative z-10 ${visibleSections.about ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-light text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300">
-            About Me
+          <h2 className="text-4xl font-black text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300 font-mono uppercase tracking-wider">
+            ABOUT ME
           </h2>
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <p className="text-lg text-slate-300 leading-relaxed">
+              <p className="text-lg text-slate-300 leading-relaxed text-justify">
                 {personalInfo.bio}
               </p>
               <div className="grid grid-cols-2 gap-4 mt-8">
                 {coreCompetencies.slice(0, 4).map((competency, index) => (
                   <div key={index} className="p-4 rounded-lg backdrop-blur-sm bg-gradient-to-br from-cyan-400/10 to-purple-400/10 border border-cyan-400/20">
-                    <p className="text-sm text-cyan-200">{competency}</p>
+                    <p className="text-sm text-cyan-200 text-justify">{competency}</p>
                   </div>
                 ))}
               </div>
@@ -161,8 +161,8 @@ const Portfolio = () => {
               <div className="aspect-square rounded-2xl bg-gradient-to-br from-cyan-400/20 to-purple-400/20 backdrop-blur-sm border border-cyan-400/30 p-8 flex items-center justify-center">
                 <div className="text-center">
                   <Brain className="w-24 h-24 text-cyan-300 mx-auto mb-4 animate-pulse" />
-                  <h3 className="text-2xl font-light text-cyan-300 mb-2">AI Enthusiast</h3>
-                  <p className="text-slate-400">Exploring the boundaries of artificial intelligence</p>
+                  <h3 className="text-2xl font-black text-cyan-300 mb-2 font-mono uppercase">AI ENTHUSIAST</h3>
+                  <p className="text-slate-400 text-justify">Exploring the boundaries of artificial intelligence</p>
                 </div>
               </div>
             </div>
