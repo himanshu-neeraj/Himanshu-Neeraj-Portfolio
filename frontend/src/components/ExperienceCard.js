@@ -34,7 +34,7 @@ const ExperienceCard = ({ experience }) => {
         </div>
 
         {/* Description */}
-        <p className="text-slate-300 mb-6 leading-relaxed">
+        <p className="text-slate-300 mb-6 leading-relaxed text-justify">
           {experience.description}
         </p>
 
