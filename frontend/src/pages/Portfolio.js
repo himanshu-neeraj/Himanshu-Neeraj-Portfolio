@@ -136,7 +136,7 @@ const Portfolio = () => {
               {personalInfo.name}
             </div>
             <div className="hidden md:flex space-x-8 text-sm font-mono uppercase tracking-wide">
-              {['About', 'Skills', 'Experience', 'Projects', 'Contact'].map((item) => (
+              {['About', 'Skills', 'Experience', 'Education', 'Projects', 'Contact'].map((item) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
