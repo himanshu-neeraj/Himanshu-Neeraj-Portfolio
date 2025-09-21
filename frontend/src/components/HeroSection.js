@@ -81,7 +81,7 @@ const HeroSection = ({ personalInfo }) => {
           <h2 className="text-2xl md:text-4xl font-black text-cyan-100 mb-4 font-mono uppercase tracking-wide">
             {personalInfo.title}
           </h2>
-          <p className="text-xl md:text-2xl text-slate-300 font-light italic text-justify">
+          <p className="text-xl md:text-2xl text-slate-300 font-light italic text-center">
             "{personalInfo.tagline}"
           </p>
         </div>
