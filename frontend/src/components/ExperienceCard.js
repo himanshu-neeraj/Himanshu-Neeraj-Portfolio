@@ -11,10 +11,10 @@ const ExperienceCard = ({ experience }) => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
           <div>
-            <h3 className="text-2xl font-semibold text-white mb-2 group-hover:text-cyan-300 transition-colors duration-300">
+            <h3 className="text-2xl font-black text-white mb-2 group-hover:text-cyan-300 transition-colors duration-300 font-mono uppercase tracking-wide">
               {experience.position}
             </h3>
-            <h4 className="text-xl text-cyan-300 mb-3 font-medium">
+            <h4 className="text-xl text-cyan-300 mb-3 font-black font-mono uppercase">
               {experience.company}
             </h4>
           </div>
